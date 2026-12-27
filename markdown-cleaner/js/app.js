@@ -41,10 +41,59 @@ const store = {
   }
 };
 
+const THEME_KEY = "markdown-cleaner.theme";
+const THEME_MODES = ["light", "dark", "system"];
+const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+const lightQuery = window.matchMedia("(prefers-color-scheme: light)");
+
+function readThemeMode() {
+  try {
+    const stored = window.localStorage.getItem(THEME_KEY);
+    return THEME_MODES.includes(stored) ? stored : "system";
+  } catch {
+    return "system";
+  }
+}
+
+function saveThemeMode(mode) {
+  try {
+    window.localStorage.setItem(THEME_KEY, mode);
+  } catch {
+    return;
+  }
+}
+
+function resolveTheme(mode) {
+  if (mode === "dark" || mode === "light") {
+    return mode;
+  }
+  return darkQuery.matches && !lightQuery.matches ? "dark" : "light";
+}
+
+function applyTheme() {
+  const mode = state.themeMode;
+  document.documentElement.dataset.theme = resolveTheme(mode);
+  document.documentElement.dataset.themeMode = mode;
+  document.querySelectorAll("[data-theme-choice]").forEach((node) => {
+    node.setAttribute("aria-pressed", node.dataset.themeChoice === mode ? "true" : "false");
+  });
+}
+
+function watchSystemTheme() {
+  const onChange = () => {
+    if (state.themeMode === "system") {
+      applyTheme();
+    }
+  };
+  darkQuery.addEventListener("change", onChange);
+  lightQuery.addEventListener("change", onChange);
+}
+
 const state = {
   lang: store.get("lang", null) || (navigator.language || "id").slice(0, 2),
   texts: {},
-  timer: null
+  timer: null,
+  themeMode: readThemeMode()
 };
 
 const elements = {
@@ -86,6 +135,12 @@ function applyLanguage() {
   });
   document.querySelectorAll("[data-lang]").forEach((node) => {
     node.setAttribute("aria-pressed", node.dataset.lang === state.lang ? "true" : "false");
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach((node) => {
+    node.setAttribute("title", translate(node.dataset.i18nTitle));
+  });
+  document.querySelectorAll("[data-i18n-label]").forEach((node) => {
+    node.setAttribute("aria-label", translate(node.dataset.i18nLabel));
   });
 }
 
@@ -228,11 +283,20 @@ function bindEvents() {
       loadLanguage(node.dataset.lang);
     });
   });
+  document.querySelectorAll("[data-theme-choice]").forEach((node) => {
+    node.addEventListener("click", () => {
+      state.themeMode = node.dataset.themeChoice;
+      saveThemeMode(state.themeMode);
+      applyTheme();
+    });
+  });
 }
 
 async function start() {
   buildOptions();
   bindEvents();
+  applyTheme();
+  watchSystemTheme();
   await loadLanguage(state.lang === "en" ? "en" : "id");
   runClean();
 }

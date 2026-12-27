@@ -19,6 +19,7 @@
     "trim-blank-edges": "Trim blank lines at the edges",
     "normalize-list-markers": "List markers to -",
     "headings-to-atx": "Setext headings to ATX",
+    "remove-heading-markers": "Remove heading markers",
     "remove-zero-width": "Remove zero-width characters",
     "remove-empty-links": "Remove empty links",
     "collapse-multiple-spaces": "Collapse multiple spaces"
@@ -44,5 +45,14 @@
   },
   "footer": {
     "note": "Text is processed on your own device, nothing is sent to a server."
+  },
+  "theme": {
+    "group": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Follow system"
+  },
+  "lang": {
+    "group": "Language"
   }
 }

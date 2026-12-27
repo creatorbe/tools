@@ -19,6 +19,7 @@
     "trim-blank-edges": "Buang baris kosong di awal dan akhir",
     "normalize-list-markers": "Penanda daftar jadi -",
     "headings-to-atx": "Heading setext jadi ATX",
+    "remove-heading-markers": "Hapus penanda heading",
     "remove-zero-width": "Hapus karakter zero-width",
     "remove-empty-links": "Hapus link kosong",
     "collapse-multiple-spaces": "Spasi ganda jadi satu"
@@ -44,5 +45,14 @@
   },
   "footer": {
     "note": "Teks diproses di perangkat Anda sendiri, tidak ada yang dikirim ke server."
+  },
+  "theme": {
+    "group": "Tema",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Ikuti sistem"
+  },
+  "lang": {
+    "group": "Bahasa"
   }
 }

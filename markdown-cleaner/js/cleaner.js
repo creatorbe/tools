@@ -7,6 +7,7 @@ export const TRANSFORMS = [
   { key: "trimBlank", id: "trim-blank-edges" },
   { key: "listMarkers", id: "normalize-list-markers" },
   { key: "headings", id: "headings-to-atx" },
+  { key: "headingMarkers", id: "remove-heading-markers" },
   { key: "zeroWidth", id: "remove-zero-width" },
   { key: "emptyLinks", id: "remove-empty-links" },
   { key: "multipleSpaces", id: "collapse-multiple-spaces" }
@@ -18,6 +19,7 @@ const FENCE_OPEN = /^( {0,3})(`{3,}|~{3,})/;
 const FENCE_CLOSE = /^( {0,3})(`{3,}|~{3,})[ \t]*$/;
 const SETEXT_UNDERLINE = /^( {0,3})(=+|-+)[ \t]*$/;
 const ATX_HEADING = /^ {0,3}#{1,6}(\s|$)/;
+const ATX_MARKER = /^( {0,3})(#{1,6})( +)(.*)$/;
 const TRAILING_SPACE = /[ \t]+$/;
 const ZERO_WIDTH = /[\u200B\u200C\u200D\uFEFF]/g;
 
@@ -54,6 +56,9 @@ export function cleanMarkdown(text, options = {}) {
   }
   if (opts.headings) {
     convertHeadings(lines, removed);
+  }
+  if (opts.headingMarkers) {
+    removeHeadingMarkers(lines, removed);
   }
   if (opts.blankLines) {
     collapseBlankLines(lines, removed);
@@ -454,6 +459,26 @@ function convertHeadings(lines, removed) {
   }
   lines.length = 0;
   lines.push(...result);
+}
+
+function removeHeadingMarkers(lines, removed) {
+  for (const line of lines) {
+    if (line.fenced) {
+      continue;
+    }
+    const text = lineText(line);
+    const match = ATX_MARKER.exec(text);
+    if (!match) {
+      continue;
+    }
+    if (match[4].trim() === "") {
+      continue;
+    }
+    const start = match[1].length;
+    const end = match[1].length + match[2].length + match[3].length;
+    line.parts = cutRanges(line.parts, [[start, end]]);
+    removed.count += end - start;
+  }
 }
 
 function collapseBlankLines(lines, removed) {
