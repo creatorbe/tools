@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Markdown Cleaner</title>
+<meta name="description" content="Bersihkan teks markdown di browser: hapus komentar, rapikan spasi, ubah heading, dan unduh hasilnya.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">M</span>
+    <span class="brand-text">
+      <strong data-i18n="title">Markdown Cleaner</strong>
+      <small data-i18n="tagline">Rapikan teks markdown di browser</small>
+    </span>
+  </div>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="id">ID</button>
+  </div>
+</header>
+
+<main>
+  <section class="panels">
+    <div class="panel">
+      <div class="panel-head">
+        <label class="panel-label" for="input-text" data-i18n="input.label">Teks masuk</label>
+        <span class="panel-count" id="input-count">0</span>
+      </div>
+      <textarea id="input-text" spellcheck="false" autocapitalize="off" autocomplete="off" data-i18n-placeholder="input.placeholder" placeholder="Tempelkan teks markdown di sini"></textarea>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <label class="panel-label" for="output-text" data-i18n="output.label">Hasil</label>
+        <span class="panel-count" id="output-count">0</span>
+      </div>
+      <textarea id="output-text" readonly spellcheck="false" data-i18n-placeholder="output.placeholder" placeholder="Hasil bersih muncul di sini setelah ada teks masuk"></textarea>
+    </div>
+  </section>
+
+  <section class="options">
+    <h2 class="section-title" data-i18n="options.title">Transformasi</h2>
+    <ul class="option-grid" id="options-list"></ul>
+  </section>
+
+  <section class="actions">
+    <button id="clean-button" class="button primary" type="button" data-i18n="actions.clean">Bersihkan</button>
+    <button id="copy-button" class="button" type="button" data-i18n="actions.copy">Salin</button>
+    <button id="download-button" class="button" type="button" data-i18n="actions.download">Unduh</button>
+    <button id="sample-button" class="button ghost" type="button" data-i18n="actions.sample">Contoh</button>
+    <button id="clear-button" class="button ghost" type="button" data-i18n="actions.clear">Kosongkan</button>
+  </section>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="stats">
+    <div class="stat">
+      <span data-i18n="stats.input">Karakter masuk</span>
+      <strong id="stat-input">0</strong>
+    </div>
+    <div class="stat">
+      <span data-i18n="stats.output">Karakter keluar</span>
+      <strong id="stat-output">0</strong>
+    </div>
+    <div class="stat">
+      <span data-i18n="stats.removed">Karakter dibuang</span>
+      <strong id="stat-removed">0</strong>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-i18n="footer.note">Teks diproses di perangkat Anda sendiri, tidak ada yang dikirim ke server.</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
